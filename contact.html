@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Web Fia’o</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Gotham → Montserrat | Garet → Figtree | DM Sans → DM Sans -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   FIA’O BRANDING
+   Colors: #B91C1C · #FFBF32 · #FEF3C7 · #482D1F
+   Title: Gotham · Subtitle: DM Sans · Body: Garet
+   =========================================================== */
+:root {
+  --red:    #B91C1C;
+  --yellow: #FFBF32;
+  --cream:  #FEF3C7;
+  --brown:  #482D1F;
+  --white:  #FFFDF7;
+
+  --font-title:    'Gotham', 'Montserrat', sans-serif;
+  --font-subtitle: 'DM Sans', sans-serif;
+  --font-body:     'Garet', 'Figtree', sans-serif;
+
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(72,45,31,.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--brown); background: var(--cream); line-height: 1.6; }
+h1, h2 { font-family: var(--font-title); font-weight: 800; line-height: 1.1; }
+h3 { font-family: var(--font-subtitle); font-weight: 700; line-height: 1.25; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+.container { width: min(1140px, 92%); margin: 0 auto; }
+
+/* ---------- Logo ---------- */
+.logo-box { display: inline-block; background: var(--red); border-radius: 8px; padding: 6px 16px; font-family: var(--font-title); font-weight: 900; font-size: 1.7rem; letter-spacing: 1px; color: var(--white); line-height: 1.2; }
+.logo-box b { color: var(--yellow); font-weight: 900; }
+
+/* ---------- Header ---------- */
+header { background: var(--red); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; flex-wrap: wrap; gap: 10px; }
+header .logo-box { background: var(--white); color: var(--red); }
+nav ul { display: flex; list-style: none; gap: 4px; flex-wrap: wrap; }
+nav a { padding: 8px 16px; border-radius: 8px; font-family: var(--font-subtitle); font-weight: 500; font-size: .95rem; color: var(--white); transition: .2s; }
+nav a:hover { background: rgba(255,255,255,.15); }
+nav a.active { background: var(--yellow); color: var(--brown); font-weight: 700; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--brown); color: var(--cream); padding: 70px 0 120px; position: relative; overflow: hidden; }
+.hero::after { content: "’O"; position: absolute; right: -30px; bottom: -150px; font-family: var(--font-title); font-weight: 900; font-size: 24rem; color: var(--yellow); opacity: .09; line-height: 1; pointer-events: none; }
+.kicker { display: inline-block; background: var(--yellow); color: var(--brown); padding: 5px 16px; border-radius: 999px; font-family: var(--font-subtitle); font-weight: 700; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); color: var(--yellow); text-transform: uppercase; margin-bottom: 14px; }
+.hero h1 span { color: var(--white); }
+.hero p { font-family: var(--font-subtitle); font-size: 1.15rem; max-width: 560px; opacity: .92; }
+
+/* ---------- Channel cards (overlap hero) ---------- */
+.channels { margin-top: -70px; position: relative; z-index: 2; }
+.channel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.channel { background: var(--white); border-radius: var(--radius); padding: 24px 22px; box-shadow: var(--shadow); border-top: 6px solid var(--yellow); transition: .2s; display: flex; flex-direction: column; gap: 4px; }
+.channel:hover { transform: translateY(-5px); border-top-color: var(--red); }
+.channel .ico { width: 48px; height: 48px; border-radius: 14px; background: var(--red); display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 10px; }
+.channel h3 { font-size: 1.05rem; }
+.channel .val { font-family: var(--font-subtitle); font-weight: 500; font-size: .92rem; word-break: break-word; }
+.channel small { opacity: .7; font-size: .82rem; }
+.copy-btn { margin-top: auto; padding-top: 10px; background: none; border: none; text-align: left; color: var(--red); font-family: var(--font-subtitle); font-weight: 700; font-size: .85rem; cursor: pointer; }
+.copy-btn:hover { text-decoration: underline; }
+
+/* ---------- Main section ---------- */
+.main { padding: 70px 0; }
+.main-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px; }
+.card h2 { font-size: 1.8rem; color: var(--red); margin-bottom: 6px; }
+.card .lead { font-family: var(--font-subtitle); opacity: .85; margin-bottom: 24px; }
+
+/* Form */
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.topic { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--brown); background: transparent; color: var(--brown); font-family: var(--font-subtitle); font-weight: 700; font-size: .88rem; cursor: pointer; transition: .2s; }
+.topic:hover { background: var(--cream); }
+.topic.on { background: var(--red); border-color: var(--red); color: var(--white); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.full { grid-column: 1 / -1; }
+.field label { display: flex; justify-content: space-between; font-family: var(--font-subtitle); font-weight: 700; font-size: .88rem; margin-bottom: 6px; }
+.field label small { font-weight: 500; opacity: .7; }
+input, select, textarea { width: 100%; padding: 13px 15px; border: 2px solid #ead9a8; border-radius: 10px; font-size: 1rem; background: var(--cream); color: var(--brown); transition: .15s; }
+textarea { resize: vertical; min-height: 130px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); background: var(--white); }
+input.bad, textarea.bad { border-color: var(--red); background: #fdeaea; }
+.err { color: var(--red); font-size: .8rem; font-weight: 700; min-height: 1.1em; margin-top: 3px; font-family: var(--font-subtitle); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--red); flex-shrink: 0; }
+.btn { display: inline-block; padding: 15px 34px; border-radius: 10px; font-family: var(--font-subtitle); font-weight: 700; border: 2px solid transparent; cursor: pointer; transition: .2s; font-size: 1rem; }
+.btn-red { background: var(--red); color: var(--white); width: 100%; }
+.btn-red:hover { background: var(--brown); transform: translateY(-2px); }
+.sent { display: none; text-align: center; padding: 40px 10px; }
+.sent .big { font-size: 4rem; }
+.sent h3 { font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; color: var(--red); margin: 8px 0; }
+
+/* Side column */
+.side { display: grid; gap: 22px; }
+.hours h3, .follow h3 { color: var(--red); font-size: 1.2rem; margin-bottom: 14px; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; font-family: var(--font-subtitle); font-weight: 700; font-size: .85rem; margin-bottom: 16px; background: var(--cream); }
+.status i { width: 10px; height: 10px; border-radius: 50%; background: var(--brown); }
+.status.open { background: var(--yellow); }
+.status.open i { background: #1f7a45; box-shadow: 0 0 0 4px rgba(31,122,69,.2); }
+.status.closed i { background: var(--red); }
+.hours ul { list-style: none; display: grid; gap: 4px; }
+.hours li { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 8px; font-family: var(--font-subtitle); font-size: .93rem; }
+.hours li.today { background: var(--yellow); font-weight: 700; }
+.hours .note { margin-top: 12px; font-size: .78rem; opacity: .7; }
+.follow { background: var(--brown); color: var(--cream); }
+.follow h3 { color: var(--yellow); }
+.socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.socials a { padding: 10px 18px; border-radius: 10px; background: rgba(255,255,255,.1); font-family: var(--font-subtitle); font-weight: 700; font-size: .9rem; transition: .2s; }
+.socials a:hover { background: var(--yellow); color: var(--brown); }
+
+/* ---------- Location ---------- */
+.location { padding: 0 0 70px; }
+.loc-box { background: var(--white); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1fr 1.3fr; }
+.loc-info { padding: 40px; }
+.loc-info h2 { font-size: 1.8rem; color: var(--red); margin-bottom: 10px; }
+.loc-info p { margin-bottom: 12px; }
+.map { min-height: 280px; background:
+  repeating-linear-gradient(0deg, transparent 0 39px, rgba(72,45,31,.12) 39px 41px),
+  repeating-linear-gradient(90deg, transparent 0 59px, rgba(72,45,31,.12) 59px 61px),
+  var(--yellow); position: relative; display: grid; place-items: center; }
+.pin { background: var(--red); color: var(--white); padding: 12px 20px; border-radius: 999px; font-family: var(--font-subtitle); font-weight: 700; box-shadow: var(--shadow); }
+.pin::after { content: ""; position: absolute; left: 50%; margin-left: -9px; margin-top: 12px; border: 9px solid transparent; border-top-color: var(--red); }
+
+/* ---------- FAQ ---------- */
+.faq-sec { background: var(--yellow); padding: 70px 0; }
+.faq-sec h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--red); margin-bottom: 30px; }
+.faq { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
+details { background: var(--white); border-radius: 12px; padding: 0 22px; }
+summary { cursor: pointer; padding: 18px 0; font-family: var(--font-subtitle); font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; color: var(--red); font-weight: 800; transition: .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details[open] { box-shadow: inset 4px 0 0 var(--red); }
+details p { padding-bottom: 18px; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--brown); color: var(--cream); padding: 40px 0 24px; }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.tagline { font-family: var(--font-subtitle); font-size: .95rem; margin-top: 8px; color: var(--yellow); }
+footer ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-subtitle); }
+footer a:hover { color: var(--yellow); }
+.copy { text-align: center; margin-top: 24px; font-size: .85rem; opacity: .7; }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px); background: var(--brown); color: var(--yellow); padding: 12px 22px; border-radius: 999px; font-family: var(--font-subtitle); font-weight: 700; box-shadow: var(--shadow); opacity: 0; transition: .3s; z-index: 99; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 960px) {
+  .channel-grid { grid-template-columns: 1fr 1fr; }
+  .main-grid, .loc-box { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .channel-grid, .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 24px 20px; }
+  .loc-info { padding: 28px 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="home.html" class="logo-box">FIA’<b>O</b></a>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="credit.html">Credit</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <span class="kicker">We’re here to help</span>
+      <h1>Let’s <span>talk</span></h1>
+      <p>Questions about Fia’o, need help getting started or want to bring your store on board? Write to us and we’ll answer as soon as we can.</p>
+    </div>
+  </div>
+
+  <!-- CHANNELS -->
+  <div class="channels">
+    <div class="container channel-grid">
+      <article class="channel">
+        <div class="ico">✉️</div><h3>Email</h3>
+        <span class="val" id="vEmail">hello@yourdomain.com</span>
+        <small>We reply within 24 hours</small>
+        <button class="copy-btn" data-copy="hello@yourdomain.com">Copy email</button>
+      </article>
+      <article class="channel">
+        <div class="ico">📞</div><h3>Phone</h3>
+        <span class="val">+507 6000-0000</span>
+        <small>Mon–Sat, during business hours</small>
+        <button class="copy-btn" data-copy="+507 6000-0000">Copy number</button>
+      </article>
+      <article class="channel">
+        <div class="ico">💬</div><h3>WhatsApp</h3>
+        <span class="val">+507 6000-0000</span>
+        <small>Quick answers by message</small>
+        <a class="copy-btn" href="https://wa.me/50760000000" target="_blank" rel="noopener">Open chat →</a>
+      </article>
+      <article class="channel">
+        <div class="ico">📍</div><h3>Visit us</h3>
+        <span class="val">Your street, your neighborhood, Panamá Oeste</span>
+        <small>By appointment</small>
+        <a class="copy-btn" href="#location">See location →</a>
+      </article>
+    </div>
+  </div>
+
+  <!-- FORM + SIDE -->
+  <section class="main">
+    <div class="container main-grid">
+
+      <div class="card" id="formCard">
+        <div id="formArea">
+          <h2>Send us a message</h2>
+          <p class="lead">Choose a topic and tell us how we can help.</p>
+
+          <div class="topics" id="topics" role="group" aria-label="Topic">
+            <button type="button" class="topic on">General question</button>
+            <button type="button" class="topic">Get started</button>
+            <button type="button" class="topic">Technical support</button>
+            <button type="button" class="topic">Partnerships</button>
+          </div>
+
+          <form id="form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" placeholder="Your name" autocomplete="name">
+                <div class="err" id="eName"></div>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@email.com" autocomplete="email">
+                <div class="err" id="eEmail"></div>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <small>(optional)</small></label>
+                <input id="phone" type="tel" placeholder="6000-0000" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="store">Store type <small>(optional)</small></label>
+                <select id="store">
+                  <option value="">Select one</option>
+                  <option>Grocery store</option>
+                  <option>Mini market</option>
+                  <option>Pharmacy</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="msg">Message <small><span id="count">0</span>/500</small></label>
+                <textarea id="msg" maxlength="500" placeholder="Tell us a bit about what you need..."></textarea>
+                <div class="err" id="eMsg"></div>
+              </div>
+              <div class="full">
+                <label class="check">
+                  <input type="checkbox" id="agree">
+                  <span>I agree to be contacted about my request and have read the <a href="#" style="color:var(--red);font-weight:700;text-decoration:underline">Privacy Policy</a>.</span>
+                </label>
+                <div class="err" id="eAgree"></div>
+              </div>
+              <div class="full"><button type="submit" class="btn btn-red">Send message</button></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="sent" id="sent">
+          <div class="big">✅</div>
+          <h3>Message sent!</h3>
+          <p id="sentText">Thank you. We’ll get back to you soon.</p>
+          <p style="margin-top:20px"><button class="btn btn-red" style="width:auto" id="again">Send another message</button></p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card hours">
+          <h3>Business hours</h3>
+          <div class="status" id="status"><i></i><span id="statusText">Checking…</span></div>
+          <ul id="hours"></ul>
+          <p class="note">Hours shown in Panama time (UTC−5).</p>
+        </div>
+
+        <div class="card follow">
+          <h3>Follow Fia’o</h3>
+          <p style="margin-bottom:16px;font-size:.93rem">News, tips for your store and updates from our team.</p>
+          <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="container">
+      <div class="loc-box">
+        <div class="loc-info">
+          <h2>Find us</h2>
+          <p>Come say hello. We’re happy to show you how Fia’o works in person.</p>
+          <p><b>Address:</b><br>Your street, your neighborhood<br>Arraiján, Panamá Oeste, Panama</p>
+          <p><b>Tip:</b> please book a visit first so we can give you our full attention.</p>
+        </div>
+        <div class="map" aria-label="Map placeholder"><span class="pin">📍 Fia’o</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="faq-sec">
+    <div class="container">
+      <h2>Before you write</h2>
+      <div class="faq">
+        <details><summary>How fast will you answer?</summary><p>We usually reply within one business day. For quick questions, WhatsApp is the fastest way to reach us.</p></details>
+        <details><summary>Can you help me set up my store?</summary><p>Yes. Choose “Get started” in the form and tell us about your store. We’ll guide you step by step.</p></details>
+        <details><summary>Is there a cost to contact you?</summary><p>No. Writing to us, asking questions and getting advice is always free.</p></details>
+        <details><summary>I found a problem. What should I include?</summary><p>Choose “Technical support” and describe what happened, on which page and on which device. The more detail, the faster we can help.</p></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <span class="logo-box">FIA’<b>O</b></span>
+        <p class="tagline">Your credit notebook, now digital.</p>
+      </div>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Accessibility Statement</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Web Fia’o. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  /* ====== BUSINESS HOURS (edit these) — 0 = Sunday ... 6 = Saturday ====== */
+  const HOURS = {
+    1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17],
+    6: [9, 13],
+    0: null   /* closed */
+  };
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const fmt = h => { const s = h >= 12 ? 'PM' : 'AM'; return ((h + 11) % 12 + 1) + ':00 ' + s; };
+
+  function panamaNow() {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Panama', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false
+    }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { day: map[get('weekday')], time: (+get('hour') % 24) + (+get('minute')) / 60 };
+  }
+
+  function drawHours() {
+    const now = panamaNow();
+    $('hours').innerHTML = ORDER.map(d => {
+      const h = HOURS[d];
+      return `<li class="${d === now.day ? 'today' : ''}"><span>${DAYS[d]}</span><span>${h ? fmt(h[0]) + ' – ' + fmt(h[1]) : 'Closed'}</span></li>`;
+    }).join('');
+
+    const today = HOURS[now.day];
+    const open = today && now.time >= today[0] && now.time < today[1];
+    const st = $('status');
+    st.className = 'status ' + (open ? 'open' : 'closed');
+    $('statusText').textContent = open ? 'We’re open now' : 'We’re closed right now';
+  }
+  drawHours();
+  setInterval(drawHours, 60000);
+
+  /* ====== Topics ====== */
+  let topic = 'General question';
+  document.querySelectorAll('.topic').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.topic').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); topic = b.textContent;
+  }));
+
+  /* ====== Counter ====== */
+  $('msg').addEventListener('input', e => $('count').textContent = e.target.value.length);
+
+  /* ====== Validation + submit (demo) ====== */
+  function setErr(id, inputId, text) {
+    $(id).textContent = text;
+    if (inputId) $(inputId).classList.toggle('bad', !!text);
+  }
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const name = $('name').value.trim(), email = $('email').value.trim(), msg = $('msg').value.trim();
+
+    if (name.length < 2) { setErr('eName', 'name', 'Please enter your name.'); ok = false; } else setErr('eName', 'name', '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('eEmail', 'email', 'Please enter a valid email.'); ok = false; } else setErr('eEmail', 'email', '');
+    if (msg.length < 10) { setErr('eMsg', 'msg', 'Please write at least 10 characters.'); ok = false; } else setErr('eMsg', 'msg', '');
+    if (!$('agree').checked) { setErr('eAgree', null, 'Please accept to continue.'); ok = false; } else setErr('eAgree', null, '');
+    if (!ok) return;
+
+    /* TODO: send the data to your backend, Wix or an email service here */
+    $('sentText').textContent = `Thank you, ${name.split(' ')[0]}! We received your “${topic}” request and will write to ${email} soon.`;
+    $('formArea').style.display = 'none';
+    $('sent').style.display = 'block';
+  });
+  $('again').addEventListener('click', () => {
+    $('form').reset(); $('count').textContent = 0;
+    $('sent').style.display = 'none'; $('formArea').style.display = 'block';
+  });
+
+  /* ====== Copy buttons ====== */
+  const toast = $('toast');
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = 'Copied ✔'; }
+    catch { toast.textContent = 'Press Ctrl+C to copy'; }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+</script>
+
+</body>
+</html>

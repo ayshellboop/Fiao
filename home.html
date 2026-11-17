@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Web Fia’o</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Gotham → Montserrat | Garet → Figtree | DM Sans → DM Sans -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   FIA’O BRANDING
+   Colors: #B91C1C · #FFBF32 · #FEF3C7 · #482D1F
+   Title: Gotham · Subtitle: DM Sans · Body: Garet
+   =========================================================== */
+:root {
+  --red:    #B91C1C;
+  --yellow: #FFBF32;
+  --cream:  #FEF3C7;
+  --brown:  #482D1F;
+  --white:  #FFFDF7;
+
+  --font-title:    'Gotham', 'Montserrat', sans-serif;
+  --font-subtitle: 'DM Sans', sans-serif;
+  --font-body:     'Garet', 'Figtree', sans-serif;
+
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(72,45,31,.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--brown); background: var(--white); line-height: 1.6; }
+h1, h2 { font-family: var(--font-title); font-weight: 800; line-height: 1.1; }
+h3 { font-family: var(--font-subtitle); font-weight: 700; line-height: 1.25; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+.container { width: min(1140px, 92%); margin: 0 auto; }
+section { padding: 90px 0; }
+
+/* ---------- Logo ---------- */
+.logo-box { display: inline-block; background: var(--red); border-radius: 8px; padding: 6px 16px; font-family: var(--font-title); font-weight: 900; font-size: 1.7rem; letter-spacing: 1px; color: var(--white); line-height: 1.2; }
+.logo-box b { color: var(--yellow); font-weight: 900; }
+
+/* ---------- Header ---------- */
+header { background: var(--red); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; flex-wrap: wrap; gap: 10px; }
+header .logo-box { background: var(--white); color: var(--red); }
+nav ul { display: flex; list-style: none; gap: 4px; flex-wrap: wrap; }
+nav a { padding: 8px 16px; border-radius: 8px; font-family: var(--font-subtitle); font-weight: 500; font-size: .95rem; color: var(--white); transition: .2s; }
+nav a:hover { background: rgba(255,255,255,.15); }
+nav a.active { background: var(--yellow); color: var(--brown); font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-block; padding: 14px 32px; border-radius: 10px; font-family: var(--font-subtitle); font-weight: 700; border: 2px solid transparent; cursor: pointer; transition: .2s; font-size: 1rem; }
+.btn-red { background: var(--red); color: var(--white); }
+.btn-red:hover { background: var(--brown); transform: translateY(-2px); }
+.btn-line { border-color: var(--brown); color: var(--brown); margin-left: 8px; }
+.btn-line:hover { background: var(--brown); color: var(--yellow); }
+.btn-yellow { background: var(--yellow); color: var(--brown); }
+.btn-yellow:hover { background: var(--white); }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--yellow); padding: 80px 0 100px; position: relative; overflow: hidden; }
+.hero::before { content: "’O"; position: absolute; left: -30px; bottom: -130px; font-family: var(--font-title); font-weight: 900; font-size: 26rem; color: var(--red); opacity: .08; line-height: 1; pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; align-items: center; position: relative; }
+.kicker { display: inline-block; background: var(--brown); color: var(--yellow); padding: 5px 16px; border-radius: 999px; font-family: var(--font-subtitle); font-weight: 700; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); color: var(--red); margin-bottom: 14px; text-transform: uppercase; }
+.hero h3 { font-size: 1.35rem; margin-bottom: 14px; }
+.hero p { font-size: 1.1rem; max-width: 500px; margin-bottom: 30px; }
+
+/* Phone mockup */
+.phone { width: 270px; margin: 0 auto; background: var(--brown); border-radius: 38px; padding: 12px; box-shadow: 0 24px 50px rgba(72,45,31,.45); transform: rotate(4deg); }
+.screen { background: var(--white); border-radius: 28px; padding: 22px 16px 18px; min-height: 480px; }
+.screen .bar { width: 70px; height: 6px; background: var(--brown); opacity: .2; border-radius: 6px; margin: 0 auto 16px; }
+.screen .logo-box { font-size: 1.1rem; padding: 3px 10px; margin-bottom: 14px; }
+.screen h4 { font-family: var(--font-subtitle); font-size: .85rem; opacity: .7; }
+.screen .amount { font-family: var(--font-title); font-weight: 900; font-size: 2rem; color: var(--red); margin-bottom: 12px; }
+.mini-row { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--cream); border-radius: 12px; margin-bottom: 8px; font-size: .8rem; }
+.mini-row .av { width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: var(--yellow); display: grid; place-items: center; font-weight: 800; font-size: .7rem; flex-shrink: 0; }
+.mini-row span { flex: 1; font-family: var(--font-subtitle); font-weight: 700; }
+.mini-row b { font-family: var(--font-title); }
+.mini-row.late b { color: var(--red); }
+.screen .pay { margin-top: 14px; background: var(--red); color: var(--white); text-align: center; padding: 12px; border-radius: 12px; font-family: var(--font-subtitle); font-weight: 700; font-size: .85rem; }
+
+/* ---------- Trust strip ---------- */
+.strip { background: var(--brown); color: var(--cream); padding: 22px 0; }
+.strip-row { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; font-family: var(--font-subtitle); font-weight: 700; }
+.strip-row span::before { content: "★ "; color: var(--yellow); }
+
+/* ---------- Section titles ---------- */
+.title { text-align: center; max-width: 640px; margin: 0 auto 50px; }
+.title h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.title h2 em { font-style: normal; color: var(--red); }
+.title p { margin-top: 12px; font-family: var(--font-subtitle); opacity: .85; font-size: 1.05rem; }
+
+/* ---------- Features ---------- */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature { background: var(--cream); border-radius: var(--radius); padding: 32px 28px; border-bottom: 6px solid var(--yellow); transition: .2s; }
+.feature:hover { transform: translateY(-6px); border-bottom-color: var(--red); }
+.fi-icon { width: 1.25em; height: 1.25em; color: var(--fi-main, #B91C1C); vertical-align: -.25em; flex-shrink: 0; }
+.feature .ico { width: 62px; height: 62px; border-radius: 18px; background: var(--red); display: grid; place-items: center; margin-bottom: 18px; }
+.feature .ico .fi-icon { width: 34px; height: 34px; --fi-main: #FFFDF7; --ic-accent: #FFBF32; --ic-detail: #B91C1C; }
+.feature h3 { font-size: 1.2rem; margin-bottom: 8px; }
+
+/* ---------- How it works ---------- */
+.how { background: var(--cream); }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; position: relative; }
+.how-grid::before { content: ""; position: absolute; top: 34px; left: 16%; right: 16%; border-top: 3px dashed var(--red); opacity: .5; }
+.how-step { text-align: center; position: relative; }
+.how-step .n { width: 70px; height: 70px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--red); display: grid; place-items: center; margin: 0 auto 16px; font-family: var(--font-title); font-weight: 900; font-size: 1.6rem; color: var(--red); }
+.how-step h3 { margin-bottom: 6px; font-size: 1.2rem; }
+.how-step p { max-width: 280px; margin: 0 auto; }
+
+/* ---------- For stores ---------- */
+.stores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.stores h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 14px; }
+.stores h2 em { font-style: normal; color: var(--red); }
+.stores p { margin-bottom: 18px; }
+.checks { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; font-family: var(--font-subtitle); font-weight: 500; }
+.checks li::before { content: "✓"; display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--red); color: var(--white); border-radius: 50%; margin-right: 10px; font-size: .8rem; font-weight: 800; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.num { background: var(--brown); color: var(--cream); border-radius: var(--radius); padding: 28px 20px; text-align: center; }
+.num:nth-child(2), .num:nth-child(3) { background: var(--red); }
+.num strong { display: block; font-family: var(--font-title); font-weight: 900; font-size: 2.6rem; color: var(--yellow); line-height: 1.1; }
+.num span { font-family: var(--font-subtitle); font-size: .9rem; }
+
+/* ---------- Trust quote ---------- */
+.quote { background: var(--red); color: var(--white); text-align: center; padding: 80px 0; }
+.quote blockquote { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 3.5vw, 2.4rem); max-width: 820px; margin: 0 auto 18px; line-height: 1.25; }
+.quote blockquote em { font-style: normal; color: var(--yellow); }
+.quote cite { font-family: var(--font-subtitle); font-style: normal; opacity: .9; }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
+details { background: var(--cream); border-radius: 12px; padding: 0 22px; }
+summary { cursor: pointer; padding: 18px 0; font-family: var(--font-subtitle); font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; color: var(--red); font-weight: 800; transition: .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details[open] { box-shadow: inset 4px 0 0 var(--red); }
+details p { padding-bottom: 18px; }
+
+/* ---------- Contact CTA ---------- */
+.cta { background: var(--yellow); }
+.cta-box { background: var(--white); border-radius: 24px; padding: 50px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.cta-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--red); margin-bottom: 10px; }
+.cta-form { display: grid; gap: 12px; }
+.cta-form input, .cta-form select { width: 100%; padding: 14px 16px; border: 2px solid #ead9a8; border-radius: 10px; font-size: 1rem; background: var(--cream); color: var(--brown); }
+.cta-form input:focus, .cta-form select:focus { outline: none; border-color: var(--red); }
+.cta-form .btn { width: 100%; }
+.ok { font-family: var(--font-subtitle); font-weight: 700; color: var(--red); min-height: 1.4em; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--brown); color: var(--cream); padding: 40px 0 24px; }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.tagline { font-family: var(--font-subtitle); font-size: .95rem; margin-top: 8px; color: var(--yellow); }
+footer ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-subtitle); }
+footer a:hover { color: var(--yellow); }
+.copy { text-align: center; margin-top: 24px; font-size: .85rem; opacity: .7; }
+
+@media (max-width: 900px) {
+  section { padding: 64px 0; }
+  .hero-grid, .stores-grid, .cta-box { grid-template-columns: 1fr; }
+  .features, .how-grid { grid-template-columns: 1fr; }
+  .how-grid::before { display: none; }
+  .phone { transform: none; }
+  .btn-line { margin: 10px 0 0 0; }
+  .cta-box { padding: 30px 22px; }
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<style>
+.fi-p{fill:currentColor}
+.fi-a{fill:var(--ic-accent,#FFBF32)}
+.fi-d{fill:var(--ic-detail,#FFFDF7)}
+.fi-l{fill:none;stroke:var(--ic-detail,#FFFDF7);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fi-o{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<symbol id="i-ledger" viewBox="0 0 24 24"><rect class="fi-p" x="4" y="2.5" width="15.5" height="19" rx="2.5"/><path class="fi-a" d="M4 5a2.5 2.5 0 0 1 2.5-2.5H8v19H6.5A2.5 2.5 0 0 1 4 19z"/><path class="fi-l" d="M11.5 8h4.5M11.5 12h4.5M11.5 16h2.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle class="fi-a" cx="16.5" cy="8.5" r="3"/><path class="fi-a" d="M16 14.2c3.2.2 5.5 2.3 5.5 6.3h-4c0-2.3-.6-4.5-1.5-6.3z"/><circle class="fi-p" cx="9" cy="8" r="3.6"/><path class="fi-p" d="M2.5 20.5c0-3.9 2.9-6.5 6.5-6.5s6.5 2.6 6.5 6.5z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path class="fi-p" d="M12 2.5c-3.6 0-6 2.6-6 6v4.2L4 16.5v1h16v-1l-2-3.8V8.5c0-3.4-2.4-6-6-6z"/><path class="fi-a" d="M9.5 19.5h5a2.5 2.5 0 0 1-5 0z"/><path class="fi-l" d="M9 8.5c0-1.6 1.2-2.8 2.8-3"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path class="fi-p" d="M3.5 6.8L12 11v10.5l-8.5-4.3z"/><path class="fi-p" d="M20.5 6.8L12 11v10.5l8.5-4.3z"/><path class="fi-a" d="M12 2.5l8.5 4.3L12 11 3.5 6.8z"/><path class="fi-l" d="M12 11v10.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><rect class="fi-p" x="3.5" y="12.5" width="4.5" height="8" rx="1.2"/><rect class="fi-a" x="9.75" y="8" width="4.5" height="12.5" rx="1.2"/><rect class="fi-p" x="16" y="3.5" width="4.5" height="17" rx="1.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path class="fi-p" d="M12 2.5l8 3v6c0 4.8-3.4 8.4-8 10-4.6-1.6-8-5.2-8-10v-6z"/><path class="fi-a" d="M12 5.5l5 1.9v4.3c0 3.2-2.2 5.6-5 6.8-2.8-1.2-5-3.6-5-6.8V7.4z"/><path class="fi-o" d="M9.2 12l2 2 3.8-4"/></symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="home.html" class="logo-box">FIA’<b>O</b></a>
+    <nav>
+      <ul>
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="credit.html">Credit</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">Credit made simple</span>
+        <h1>Confia’o</h1>
+        <h3>Your credit notebook, now digital.</h3>
+        <p>Keep track of every purchase on credit, every payment and every due date. No more lost pages, no more awkward conversations.</p>
+        <a href="#contact" class="btn btn-red">Get started</a>
+        <a href="#how" class="btn btn-line">See how it works</a>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="bar"></div>
+          <span class="logo-box">FIA’<b>O</b></span>
+          <h4>Total to collect</h4>
+          <div class="amount">$ 8,430.00</div>
+          <div class="mini-row"><div class="av">MG</div><span>María G.</span><b>$45.00</b></div>
+          <div class="mini-row"><div class="av">LM</div><span>Luis M.</span><b>$38.75</b></div>
+          <div class="mini-row late"><div class="av">AR</div><span>Ana R. · overdue</span><b>$60.00</b></div>
+          <div class="mini-row"><div class="av">RD</div><span>Rosa D.</span><b>$0.00</b></div>
+          <div class="pay">+ Record a payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="strip">
+    <div class="container strip-row">
+      <span>Made for neighborhood stores</span>
+      <span>Simple to use</span>
+      <span>Works on your phone</span>
+      <span>Built on trust</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="title">
+        <h2>Everything your <em>notebook</em> did, and more</h2>
+        <p>Simple tools to manage credit with the people you trust.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-ledger"/></svg></div><h3>Digital ledger</h3><p>Record every sale on credit with the product, amount and date. Everything stays organized and easy to find.</p></article>
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-users"/></svg></div><h3>Customer profiles</h3><p>See each customer’s balance, credit limit and payment history in a single place.</p></article>
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-bell"/></svg></div><h3>Payment reminders</h3><p>Know who is about to be due and who is late, so you can collect on time without the stress.</p></article>
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-box"/></svg></div><h3>Product catalog</h3><p>Keep your prices up to date and add items to a customer’s account in just a few taps.</p></article>
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-chart"/></svg></div><h3>Clear reports</h3><p>Understand how much you are owed, what sells the most and how your customers pay.</p></article>
+        <article class="feature"><div class="ico"><svg class="fi-icon"><use href="#i-shield"/></svg></div><h3>Trust levels</h3><p>Reward good payers with higher limits and keep your credit healthy over time.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="title">
+        <h2>Three steps to <em>get organized</em></h2>
+        <p>You can be up and running in minutes.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-step"><div class="n">1</div><h3>Add your customers</h3><p>Save their name, phone number and the credit limit you want to give them.</p></div>
+        <div class="how-step"><div class="n">2</div><h3>Record each sale</h3><p>Choose the products and add them to the customer’s account.</p></div>
+        <div class="how-step"><div class="n">3</div><h3>Collect and track</h3><p>Register every payment and watch the balance go down to zero.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR STORES -->
+  <section class="stores">
+    <div class="container stores-grid">
+      <div>
+        <h2>Built for the <em>corner store</em></h2>
+        <p>Selling on credit is part of how neighborhoods work. Fia’o keeps that tradition alive while taking away the headaches of paper and memory.</p>
+        <ul class="checks">
+          <li>No complicated setup</li>
+          <li>Easy to learn, even for first-time users</li>
+          <li>Clear information for you and your customers</li>
+          <li>Your data stays organized in one place</li>
+        </ul>
+        <a href="https://luzconcepcion084.wixstudio.com/my-site-6/home-1" class="btn btn-red">Explore credit</a>
+      </div>
+      <div class="numbers">
+        <div class="num"><strong data-count="48">0</strong><span>Customers per store*</span></div>
+        <div class="num"><strong data-count="92" data-suffix="%">0</strong><span>On-time payments*</span></div>
+        <div class="num"><strong data-count="10" data-suffix=" min">0</strong><span>To get started*</span></div>
+        <div class="num"><strong data-count="0">0</strong><span>Paper notebooks needed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote">
+    <div class="container">
+      <blockquote>“Credit works when there is <em>trust</em>. We just make it easier to keep.”</blockquote>
+      <cite>The Fia’o team</cite>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <div class="title">
+        <h2>Frequently asked <em>questions</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Who is Fia’o for?</summary><p>For small shops, groceries and neighborhood stores that sell on credit and want a simple way to keep track of it.</p></details>
+        <details><summary>Do I need to charge interest?</summary><p>No. Interest or extra fees are optional and entirely up to you.</p></details>
+        <details><summary>Can I use it on my phone?</summary><p>Yes. The platform is designed to be easy to use from a phone, a tablet or a computer.</p></details>
+        <details><summary>What happens if a customer pays late?</summary><p>The account is marked as overdue so you can follow up, and the customer’s trust level stays the same until they are up to date.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Ready to trust your ledger?</h2>
+          <p>Leave your details and we will get in touch to help you get started.</p>
+        </div>
+        <form class="cta-form" id="form">
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Email address" required>
+          <select id="type" required>
+            <option value="">What kind of store do you have?</option>
+            <option>Grocery store</option>
+            <option>Mini market</option>
+            <option>Pharmacy</option>
+            <option>Other</option>
+          </select>
+          <button type="submit" class="btn btn-red">Request information</button>
+          <div class="ok" id="ok"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <span class="logo-box">FIA’<b>O</b></span>
+        <p class="tagline">Your credit notebook, now digital.</p>
+      </div>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Accessibility Statement</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Web Fia’o. All rights reserved. · *Sample figures for illustration.</p>
+  </div>
+</footer>
+
+<script>
+  /* Animated counters */
+  const counters = document.querySelectorAll('[data-count]');
+  const run = el => {
+    const end = +el.dataset.count, suffix = el.dataset.suffix || '';
+    let n = 0; const step = Math.max(1, Math.ceil(end / 40));
+    const t = setInterval(() => {
+      n = Math.min(end, n + step);
+      el.textContent = n + suffix;
+      if (n >= end) clearInterval(t);
+    }, 30);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+  }), { threshold: .5 });
+  counters.forEach(c => io.observe(c));
+
+  /* Contact form (demo) */
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('ok').textContent = 'Thank you, ' + document.getElementById('name').value + '! We will contact you soon. ✔';
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
