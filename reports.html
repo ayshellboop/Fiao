@@ -162,9 +162,24 @@ footer a:hover { color: var(--yellow); }
   .board { margin-top: 0; }
   body { background: #fff; }
 }
+/* ---------- ICONS ---------- */
+.fi-icon { width: 1.25em; height: 1.25em; color: var(--fi-main, #B91C1C); vertical-align: -.25em; flex-shrink: 0; }
+.btn .fi-icon { --ic-accent: #FFFDF7; --ic-detail: #FFFDF7; }
+.btn:hover .fi-icon { --fi-main: #FFFDF7; --ic-accent: #FFBF32; --ic-detail: #482D1F; }
 </style>
 </head>
 <body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<style>
+.fi-p{fill:currentColor}
+.fi-a{fill:var(--ic-accent,#FFBF32)}
+.fi-d{fill:var(--ic-detail,#FFFDF7)}
+.fi-o{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<symbol id="i-download" viewBox="0 0 24 24"><path class="fi-p" d="M10 3.5h4v8h3.2L12 17 6.8 11.5H10z"/><rect class="fi-a" x="4" y="18.5" width="16" height="2.5" rx="1.25"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><rect class="fi-a" x="6.5" y="2.5" width="11" height="6" rx="1.2"/><rect class="fi-p" x="2.5" y="8" width="19" height="9" rx="2.5"/><rect class="fi-d" x="6.5" y="13" width="11" height="8.5" rx="1"/><path class="fi-o" d="M9 16.5h6M9 19h4"/><circle class="fi-a" cx="18.5" cy="11" r="1"/></symbol>
+</svg>
 
 <header>
   <div class="container nav">
@@ -197,8 +212,8 @@ footer a:hover { color: var(--yellow); }
           <button class="tab" data-p="quarter">Quarter</button>
           <button class="tab" data-p="year">Year</button>
         </div>
-        <button class="btn" id="csv">⬇ Export CSV</button>
-        <button class="btn" onclick="window.print()">🖨 Print</button>
+        <button class="btn" id="csv"><svg class="fi-icon"><use href="#i-download"/></svg> Export CSV</button>
+        <button class="btn" onclick="window.print()"><svg class="fi-icon"><use href="#i-printer"/></svg> Print</button>
       </div>
     </div>
   </div>
